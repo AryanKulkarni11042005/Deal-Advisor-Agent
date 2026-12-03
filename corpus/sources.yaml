@@ -1,0 +1,214 @@
+# Corpus registry for the Deal Advisor Agent.
+# This file is the source of truth for ingestion: the fetch step will read it later.
+# For now, download by hand into corpus/raw/<jurisdiction>/<id>.<ext>
+#
+# phase = the build phase that first needs the document (see the v1 scope doc).
+# Where a URL is an HTML page, use the "PDF" link on that page.
+# Links checked 2026-12-03. Re-check "as_of" when you ingest.
+
+sources:
+
+  # ---------- Phase 2-3: India company law (domestic deals, needed first) ----------
+  - id: in-companies-act-2013
+    title: Companies Act, 2013 (consolidated, India Code)
+    jurisdiction: IN
+    regulator: MCA
+    url: https://indiacode.nic.in/handle/123456789/2114
+    alt_url: https://www.mca.gov.in/Ministry/pdf/CompaniesAct2013.pdf   # original 2013 text, no later amendments
+    phase: 2
+    notes: Key sections 42 (private placement) and 62 (further issue of share capital).
+
+  - id: in-pas-rules-2014
+    title: Companies (Prospectus and Allotment of Securities) Rules, 2014
+    jurisdiction: IN
+    regulator: MCA
+    url: null   # TODO: consolidated copy from mca.gov.in > Acts & Rules
+    phase: 2
+    notes: Rule 14 (private placement), Rule 12 (return of allotment, PAS-3).
+
+  - id: in-share-capital-rules-2014
+    title: Companies (Share Capital and Debentures) Rules, 2014
+    jurisdiction: IN
+    regulator: MCA
+    url: null   # TODO: consolidated copy from mca.gov.in > Acts & Rules
+    phase: 2
+
+  - id: in-sebi-aif-regs-2012
+    title: SEBI (Alternative Investment Funds) Regulations, 2012 (amended up to Oct 2026)
+    jurisdiction: IN
+    regulator: SEBI
+    url: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792660039192.pdf
+    phase: 3
+    notes: Only for deals where the investor is a SEBI-registered AIF. Check sebi.gov.in > Legal > Regulations for newer.
+
+  # ---------- Phase 4: India inbound (FDI) and outbound (ODI) ----------
+  - id: in-fema-1999
+    title: Foreign Exchange Management Act, 1999 (as on 1 June 2026)
+    jurisdiction: IN
+    regulator: Central Govt / RBI
+    url: https://www.indiacode.nic.in/bitstream/123456789/1988/1/a199942.pdf
+    phase: 4
+
+  - id: in-ndi-rules-2019
+    title: FEM (Non-debt Instruments) Rules, 2019 (updated up to 12 June 2026)
+    jurisdiction: IN
+    regulator: Ministry of Finance (administered by RBI)
+    url: https://www.rbi.org.in/Scripts/BS_ViewContent.aspx?Id=5083
+    phase: 4
+
+  - id: in-ndi-mode-of-payment-regs-2019
+    title: FEM (Mode of Payment and Reporting of Non-Debt Instruments) Regulations, 2019 (amended up to 13 June 2026)
+    jurisdiction: IN
+    regulator: RBI
+    url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11723
+    phase: 4
+
+  - id: in-md-foreign-investment
+    title: RBI Master Direction - Foreign Investment in India (updated up to 15 June 2026)
+    jurisdiction: IN
+    regulator: RBI
+    url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11200&Mode=0
+    phase: 4
+
+  - id: in-fdi-policy-2020
+    title: DPIIT Consolidated FDI Policy Circular 2020
+    jurisdiction: IN
+    regulator: DPIIT
+    url: https://dpiit.gov.in/sites/default/files/FDI-PolicyCircular-2020-29October2020_1.pdf
+    phase: 4
+    notes: Amended by later Press Notes; ingest those from the DPIIT FDI policy page.
+
+  - id: in-press-note-3-2020
+    title: DPIIT Press Note 3 (2020 Series) - land-border countries
+    jurisdiction: IN
+    regulator: DPIIT
+    url: https://dpiit.gov.in/sites/default/files/pn3_2020.pdf
+    phase: 4
+    notes: The PN3 framework was revised in 2026; pull the later press notes too.
+
+  - id: in-dpiit-fdi-policy-page
+    title: DPIIT FDI policy page (index of press notes)
+    jurisdiction: IN
+    regulator: DPIIT
+    url: https://dpiit.gov.in/foreign-direct-investment/foreign-direct-investment-policy
+    phase: 4
+
+  - id: in-oi-regulations-2022
+    title: FEM (Overseas Investment) Regulations, 2022
+    jurisdiction: IN
+    regulator: RBI
+    url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12380
+    phase: 4
+
+  - id: in-oi-rules-2022
+    title: FEM (Overseas Investment) Rules, 2022 (G.S.R. 646(E))
+    jurisdiction: IN
+    regulator: Ministry of Finance
+    url: null   # TODO: linked from the Overseas Investment Master Direction
+    phase: 4
+
+  - id: in-md-overseas-investment
+    title: RBI Master Direction - Overseas Investment (updated as on 1 April 2026)
+    jurisdiction: IN
+    regulator: RBI
+    url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12710&Mode=0
+    phase: 4
+
+  # ---------- Phase 5: United States ----------
+  - id: us-sec-part-230
+    title: 17 CFR Part 230 - Regulation D (230.500-508) and Regulation S (230.901-905)
+    jurisdiction: US
+    regulator: SEC
+    url: https://www.ecfr.gov/current/title-17/chapter-II/part-230
+    phase: 5
+
+  - id: us-form-d
+    title: 17 CFR 239.500 - Form D
+    jurisdiction: US
+    regulator: SEC
+    url: https://www.ecfr.gov/current/title-17/chapter-II/part-239/subpart-B/section-239.500
+    alt_url: https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d
+    phase: 5
+
+  - id: us-cfius-regs
+    title: 31 CFR Chapter VIII - CFIUS regulations (Parts 800-802)
+    jurisdiction: US
+    regulator: Treasury (CFIUS)
+    url: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-VIII
+    alt_url: https://home.treasury.gov/policy-issues/international/the-committee-on-foreign-investment-in-the-united-states-cfius/cfius-laws-and-guidance
+    phase: 5
+    notes: Screening check only. Part 800 is the main one.
+
+  - id: us-de-dgcl
+    title: Delaware General Corporation Law (Title 8, Chapter 1)
+    jurisdiction: US-DE
+    regulator: Delaware Division of Corporations
+    url: https://delcode.delaware.gov/title8/c001
+    alt_url: https://www.delcode.delaware.gov/title8/Title8.pdf
+    phase: 5
+    notes: Subchapter V (Stock and Dividends) matters most.
+
+  # ---------- Phase 6: UAE (onshore Dubai + DIFC) ----------
+  - id: ae-commercial-companies-2021
+    title: Federal Decree-Law No. 32 of 2021 on Commercial Companies
+    jurisdiction: AE
+    regulator: Ministry of Economy and Tourism
+    url: https://uaelegislation.gov.ae/en/legislations/1542/download
+    alt_url: https://www.moet.gov.ae/en/companies-legislations
+    phase: 6
+    notes: Amended by Federal Decree-Law No. 20 of 2025; get the amendment from the MoET page.
+
+  - id: ae-difc-companies-law-2018
+    title: DIFC Companies Law, DIFC Law No. 5 of 2018 (consolidated, March 2022)
+    jurisdiction: AE-DIFC
+    regulator: DIFC Registrar of Companies
+    url: https://edge.sitecorecloud.io/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/companies_law.pdf
+    phase: 6
+    notes: Check the DIFC legal database for a newer consolidation.
+
+  # ---------- Phase 7: Oman ----------
+  - id: om-fcil-2019
+    title: Foreign Capital Investment Law, Royal Decree 50/2019 (English translation)
+    jurisdiction: OM
+    regulator: Ministry of Commerce, Industry and Investment Promotion
+    url: https://decree.om/2019/rd20190050/
+    alt_url: https://www.wipo.int/wipolex/en/legislation/details/19874
+    phase: 7
+    notes: Translations are unofficial; Arabic prevails. Record that in metadata.
+
+  - id: om-ccl-2019
+    title: Commercial Companies Law, Royal Decree 18/2019 (English translation)
+    jurisdiction: OM
+    regulator: Ministry of Commerce, Industry and Investment Promotion
+    url: https://decree.om/?p=3013
+    alt_url: https://www.wipo.int/wipolex/en/legislation/details/19894
+    phase: 7
+    notes: Unofficial translation. Executive Regulations still to be sourced.
+
+  # ---------- Tax treaties (flag only, no calculation) ----------
+  - id: tax-in-ae-dtaa
+    title: India-UAE DTAA
+    jurisdiction: IN-AE
+    regulator: Income Tax Department
+    url: https://www.incometaxindia.gov.in/w/uae-comprehensive-agreements-1
+    phase: 6
+
+  - id: tax-in-om-dtaa
+    title: India-Oman DTAA
+    jurisdiction: IN-OM
+    regulator: Income Tax Department
+    url: https://www.incometaxindia.gov.in/w/oman-comprehensive-agreements-1
+    phase: 7
+
+  - id: tax-in-us-dtaa
+    title: India-US DTAA
+    jurisdiction: IN-US
+    regulator: Income Tax Department
+    url: null   # TODO: from the DTAA index below
+    index_url: https://incometaxindia.gov.in/dtaa
+    phase: 5
+
+# Still to source before their phase:
+#   Oman FCIL Executive Regulations, Oman CCL Executive Regulations,
+#   DIFC Companies Regulations, DFSA Markets Rules (offers of securities),
+#   UAE beneficial-ownership Cabinet Resolution.
